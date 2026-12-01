@@ -13,8 +13,9 @@ jobs:
       - name: Build
         run: |
           unzip -q ultron2.zip -d x
+          sed -i '1a SQLite.enablePromise(true);' x/ultron/src/db/db.ts
           S=$(find x -name ci-setup.sh | head -1)
-          test -n "$S" || { echo "HATA: ci-setup.sh zip icinde yok"; find x -maxdepth 3; exit 1; }
+          test -n "$S" || { echo "HATA: ci-setup.sh yok"; find x -maxdepth 3; exit 1; }
           bash "$S"
       - uses: actions/upload-artifact@v4
         with:
