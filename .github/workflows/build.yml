@@ -12,9 +12,13 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - name: Build
         run: |
+          ls -la
           unzip -q ultron.zip -d x
-          find x -maxdepth 3 | head -40
-          bash "$(find x -name ci-setup.sh | head -1)"
+          echo "--- ZIP ICERIGI ---"
+          find x -maxdepth 4 | head -60
+          S=$(find x -name ci-setup.sh | head -1)
+          test -n "$S" || { echo "HATA: ci-setup.sh zip icinde yok, eski surum yuklenmis"; exit 1; }
+          bash "$S"
       - uses: actions/upload-artifact@v4
         with:
           name: ultron-apk
