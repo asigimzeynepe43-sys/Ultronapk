@@ -11,9 +11,10 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Build
+        env:
+          GROQ_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          unzip -q ultron2.zip -d x
-          sed -i '1a SQLite.enablePromise(true);' x/ultron/src/db/db.ts
+          unzip -q ultron7.zip -d x
           S=$(find x -name ci-setup.sh | head -1)
           test -n "$S" || { echo "HATA: ci-setup.sh yok"; find x -maxdepth 3; exit 1; }
           bash "$S"
