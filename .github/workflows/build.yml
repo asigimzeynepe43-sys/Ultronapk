@@ -9,23 +9,29 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-ultron-v1
       - name: Build
         env:
           PLAY_BUILD: ${{ inputs.play }}
           GROQ_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          unzip -q ultron19.zip -d x
+          unzip -q ultron20.zip -d x
           S=$(find x -name ci-setup.sh | head -1)
           test -n "$S" || { echo "HATA: ci-setup.sh yok"; find x -maxdepth 3; exit 1; }
           bash "$S"
       - uses: actions/upload-artifact@v4
         with:
           name: ultron-apk
-          path: app/android/app/build/outputs/apk/release/app-release.apk
+          path: app/android/app/build/outputs/apk/release/app-release.apk 
